@@ -1,7 +1,5 @@
 package our.task.JettyWebSocket;
 
-import javafx.util.Pair;
-
 import java.sql.SQLException;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -40,7 +38,7 @@ class FilterData {
     }
 
     static List<Product> filterByCos(ArrayList<Integer> nonZeroRows, Map<String, String> matrix, double y, Integer[] requestVector, ArrayList<String> indexes) {
-        List<Pair<Integer, Double>> cosineValues = new ArrayList<>();
+        List<Map.Entry<Integer, Double>> cosineValues = new ArrayList<>();
         List<String> productID = new ArrayList<>();
         for (Integer row : nonZeroRows) { // get the rows vectors
             Integer[] rowVector = new Integer[matrix.entrySet().size()];
@@ -54,9 +52,9 @@ class FilterData {
                     rowVector[count] = 0;
                 count++;
             }
-            cosineValues.add(new Pair<>(row, cosineSimilarity(requestVector, rowVector))); // calc cosine similarity
+            cosineValues.add(new AbstractMap.SimpleImmutableEntry<>(row, cosineSimilarity(requestVector, rowVector)));
         }
-        List<Pair<Integer, Double>> cosineValuesFiltered = cosineValues.stream().filter(c -> c.getValue() > y).collect(toList());
+        List<Map.Entry<Integer, Double>> cosineValuesFiltered = cosineValues.stream().filter(c -> c.getValue() > y).collect(toList());
         productID.addAll(cosineValuesFiltered.stream().map(row -> indexes.get(Integer.parseInt(String.valueOf(row.getKey())) + 1)).collect(Collectors.toList()));
         List<Product> products = findProducts(productID);
         int count = 0;

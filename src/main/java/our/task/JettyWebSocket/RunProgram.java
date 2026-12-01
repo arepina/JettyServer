@@ -1,7 +1,7 @@
 package our.task.JettyWebSocket;
 
-import org.eclipse.jetty.server.Request;
-import org.eclipse.jetty.server.handler.AbstractHandler;
+import org.eclipse.jetty.ee8.nested.Request;
+import org.eclipse.jetty.ee8.nested.AbstractHandler;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -20,10 +20,8 @@ public class RunProgram extends AbstractHandler {
                        HttpServletRequest request,
                        HttpServletResponse response) throws IOException,
             ServletException {
-        // Declare response encoding and types
         response.setContentType("text/html; charset=utf-8");
 
-        // Declare response status code
         response.setStatus(HttpServletResponse.SC_OK);
 
         if (!isDataLoaded) {
@@ -36,10 +34,9 @@ public class RunProgram extends AbstractHandler {
                     "   <p>Введите меру измерения: <input name=\"measure\"></p>\n" +
                     "   <p><input type=\"submit\" value=\"Найти\"></p>\n" +
                     "  </form>");
-        } else if (!baseRequest.getUri().toString().equals("/favicon.ico"))
+        } else if (!baseRequest.getHttpURI().toString().equals("/favicon.ico"))
             process(baseRequest.getParameter("productName"), baseRequest.getParameter("region"), baseRequest.getParameter("ocpd2"), baseRequest.getParameter("measure"), response);
 
-        // Inform jetty that this request has now been handled
         baseRequest.setHandled(true);
     }
 
